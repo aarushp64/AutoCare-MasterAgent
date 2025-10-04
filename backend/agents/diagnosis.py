@@ -1,11 +1,15 @@
 import json
 import random
 from typing import Dict, Optional
+from pathlib import Path
+
+# Resolve DB directory relative to package root
+DB_DIR = Path(__file__).resolve().parents[1] / "db"
 
 def load_vehicles() -> list:
     """Load vehicles from JSON file"""
     try:
-        with open("db/vehicles.json", "r") as f:
+        with open(DB_DIR / "vehicles.json", "r") as f:
             return json.load(f)
     except FileNotFoundError:
         return []

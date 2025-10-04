@@ -2,18 +2,21 @@ import json
 import random
 from datetime import datetime, timedelta
 from typing import Dict, List
+from pathlib import Path
+
+DB_DIR = Path(__file__).resolve().parents[1] / "db"
 
 def load_appointments() -> List[Dict]:
     """Load appointments from JSON file"""
     try:
-        with open("db/appointments.json", "r") as f:
+        with open(DB_DIR / "appointments.json", "r") as f:
             return json.load(f)
     except FileNotFoundError:
         return []
 
 def save_appointments(appointments: List[Dict]):
     """Save appointments to JSON file"""
-    with open("db/appointments.json", "w") as f:
+    with open(DB_DIR / "appointments.json", "w") as f:
         json.dump(appointments, f, indent=2)
 
 # Mock service center slots

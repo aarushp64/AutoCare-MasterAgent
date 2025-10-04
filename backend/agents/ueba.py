@@ -2,18 +2,21 @@ import json
 import random
 from datetime import datetime
 from typing import Dict, List
+from pathlib import Path
+
+DB_DIR = Path(__file__).resolve().parents[1] / "db"
 
 def load_ueba_logs() -> List[Dict]:
     """Load UEBA logs from JSON file"""
     try:
-        with open("db/ueba.json", "r") as f:
+        with open(DB_DIR / "ueba.json", "r") as f:
             return json.load(f)
     except FileNotFoundError:
         return []
 
 def save_ueba_logs(logs: List[Dict]):
     """Save UEBA logs to JSON file"""
-    with open("db/ueba.json", "w") as f:
+    with open(DB_DIR / "ueba.json", "w") as f:
         json.dump(logs, f, indent=2)
 
 # Define agent permissions (simplified)

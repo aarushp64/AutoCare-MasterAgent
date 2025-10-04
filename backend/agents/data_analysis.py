@@ -1,18 +1,22 @@
 import json
 import datetime
 from typing import List, Dict
+from pathlib import Path
+
+# Resolve DB dir path
+DB_DIR = Path(__file__).resolve().parents[1] / "db"
 
 def load_vehicles() -> List[Dict]:
     """Load vehicles from JSON file"""
     try:
-        with open("db/vehicles.json", "r") as f:
+        with open(DB_DIR / "vehicles.json", "r") as f:
             return json.load(f)
     except FileNotFoundError:
         return []
 
 def save_anomalies(anomalies: List[Dict]):
     """Save anomalies to JSON file"""
-    with open("db/anomalies.json", "w") as f:
+    with open(DB_DIR / "anomalies.json", "w") as f:
         json.dump(anomalies, f, indent=2)
 
 def detect_anomalies(vehicles: List[Dict] = None) -> List[Dict]:

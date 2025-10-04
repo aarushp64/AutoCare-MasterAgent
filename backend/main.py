@@ -4,12 +4,12 @@ from pydantic import BaseModel
 from typing import List, Dict, Optional
 import json
 
-# Import agent modules
-from agents.data_analysis import detect_anomalies, get_anomaly_history
-from agents.diagnosis import predict_failure, get_diagnosis_history
-from agents.scheduling import book_appointment, list_appointments, get_available_slots, update_appointment_status
-from agents.feedback import save_feedback_entry, get_all_feedback, get_feedback_stats, generate_sample_feedback
-from agents.ueba import check_agent_behavior, get_ueba_alerts, get_ueba_logs, simulate_anomaly, get_security_stats
+# Import agent modules (package-qualified to work when running from project root)
+from backend.agents.data_analysis import detect_anomalies, get_anomaly_history
+from backend.agents.diagnosis import predict_failure, get_diagnosis_history
+from backend.agents.scheduling import book_appointment, list_appointments, get_available_slots, update_appointment_status
+from backend.agents.feedback import save_feedback_entry, get_all_feedback, get_feedback_stats, generate_sample_feedback
+from backend.agents.ueba import check_agent_behavior, get_ueba_alerts, get_ueba_logs, simulate_anomaly, get_security_stats
 
 app = FastAPI(
     title="AutoCare MasterAgent API",
@@ -128,8 +128,9 @@ async def create_appointment(appointment: AppointmentRequest):
     return result
 
 @app.get("/api/appointments/available-slots")
-async def get_available_slots():
+async def get_available_slots_endpoint():
     """Get available service slots"""
+    # call the scheduling agent's get_available_slots implementation (imported as get_available_slots)
     slots = get_available_slots()
     return {"slots": slots, "count": len(slots)}
 

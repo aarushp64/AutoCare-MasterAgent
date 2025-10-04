@@ -1,3 +1,39 @@
+## 🚀 Quick Start
+
+### Prerequisites
+- Python 3.8+
+- Node.js 16+
+- pip and npm
+
+### Backend Setup
+```bash
+cd backend
+python -m venv .venv
+.venv\Scripts\activate
+pip install -r requirements.txt
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+### Frontend Setup
+```bash
+cd frontend
+npm install
+npm start
+```
+
+### Pushing to GitHub
+------------------
+
+I cannot push to your GitHub automatically. To publish this repo:
+
+```
+git init
+git add .
+git commit -m "Initial import: AutoCare MasterAgent"
+git branch -M main
+git remote add origin https://github.com/your-username/your-repo.git
+git push -u origin main
+```
 # 🚗 AutoCare MasterAgent
 
 An Agentic AI platform for predictive vehicle maintenance and autonomous service orchestration. The system uses a Master Agent to coordinate specialized Worker Agents for real-time monitoring, failure prediction, customer engagement, and manufacturing feedback.

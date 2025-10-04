@@ -1,3 +1,27 @@
+# Backend - AutoCare MasterAgent
+
+Run the FastAPI backend locally:
+
+1. Create and activate a Python virtualenv (recommended).
+2. Install dependencies:
+
+```
+pip install -r requirements.txt
+```
+
+3. Start the server:
+
+```
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+Run the smoke tests (requires `fastapi` and `requests` installed):
+
+```
+python run_smoke_tests.py
+```
+
+The project uses JSON files in `backend/db` as a lightweight datastore.
 # AutoCare MasterAgent - Backend API
 
 ## Quick Start

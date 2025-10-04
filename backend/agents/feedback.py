@@ -2,18 +2,21 @@ import json
 import random
 from datetime import datetime
 from typing import Dict, List
+from pathlib import Path
+
+DB_DIR = Path(__file__).resolve().parents[1] / "db"
 
 def load_feedback() -> List[Dict]:
     """Load feedback from JSON file"""
     try:
-        with open("db/feedback.json", "r") as f:
+        with open(DB_DIR / "feedback.json", "r") as f:
             return json.load(f)
     except FileNotFoundError:
         return []
 
 def save_feedback(feedback_list: List[Dict]):
     """Save feedback to JSON file"""
-    with open("db/feedback.json", "w") as f:
+    with open(DB_DIR / "feedback.json", "w") as f:
         json.dump(feedback_list, f, indent=2)
 
 def save_feedback_entry(feedback_entry: Dict) -> Dict:
