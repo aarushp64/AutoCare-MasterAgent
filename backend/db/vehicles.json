@@ -1,0 +1,44 @@
+[
+  {
+    "id": "V001",
+    "model": "SUV-X",
+    "year": 2023,
+    "owner_name": "John Sharma",
+    "owner_contact": "+91-9876543210",
+    "mileage": 45000,
+    "engine_temp": 130,
+    "battery_level": 18,
+    "brake_pad_wear": 85,
+    "oil_pressure": 45,
+    "status": "Needs Attention",
+    "last_service": "2024-08-15"
+  },
+  {
+    "id": "V002",
+    "model": "Sedan-Y",
+    "year": 2022,
+    "owner_name": "Priya Patel",
+    "owner_contact": "+91-9876543211",
+    "mileage": 30000,
+    "engine_temp": 95,
+    "battery_level": 60,
+    "brake_pad_wear": 45,
+    "oil_pressure": 55,
+    "status": "Healthy",
+    "last_service": "2024-09-10"
+  },
+  {
+    "id": "V003",
+    "model": "Hatchback-Z",
+    "year": 2024,
+    "owner_name": "Raj Kumar",
+    "owner_contact": "+91-9876543212",
+    "mileage": 15000,
+    "engine_temp": 88,
+    "battery_level": 75,
+    "brake_pad_wear": 25,
+    "oil_pressure": 60,
+    "status": "Healthy",
+    "last_service": "2024-10-01"
+  }
+]

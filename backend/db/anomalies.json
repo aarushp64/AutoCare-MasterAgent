@@ -1,0 +1,32 @@
+[
+  {
+    "vehicle_id": "V001",
+    "anomaly_type": "engine_overheating",
+    "metric": "engine_temp",
+    "value": 130,
+    "threshold": 120,
+    "severity": "high",
+    "timestamp": "2025-10-04T16:00:09.050050",
+    "description": "Engine temperature 130\u00b0C exceeds safe threshold"
+  },
+  {
+    "vehicle_id": "V001",
+    "anomaly_type": "low_battery",
+    "metric": "battery_level",
+    "value": 18,
+    "threshold": 20,
+    "severity": "medium",
+    "timestamp": "2025-10-04T16:00:09.050050",
+    "description": "Battery level 18% is critically low"
+  },
+  {
+    "vehicle_id": "V001",
+    "anomaly_type": "brake_wear",
+    "metric": "brake_pad_wear",
+    "value": 85,
+    "threshold": 80,
+    "severity": "high",
+    "timestamp": "2025-10-04T16:00:09.050050",
+    "description": "Brake pad wear 85% requires immediate attention"
+  }
+]
